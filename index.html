@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simtnieka izaicinājums</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    margin: 0;
+    padding: 20px;
+}
+
+.game-box {
+    background: rgba(0,0,0,0.75);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    margin: auto;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+input {
+    padding: 10px;
+    font-size: 18px;
+    width: 120px;
+    text-align: center;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 10px 5px;
+    cursor: pointer;
+    border-radius: 8px;
+    border: none;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.stats {
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.correct { color: #4CAF50; }
+.wrong { color: #ff4d4d; }
+
+</style>
+</head>
+
+<body>
+
+<div class="game-box">
+    <h1>🧠 Simtnieka izaicinājums</h1>
+    <p id="question">Spied "Sākt spēli"</p>
+
+    <input type="number" id="answer" placeholder="Atbilde">
+    <br>
+
+    <button onclick="generateQuestion()">Sākt / Nākamais</button>
+    <button onclick="checkAnswer()">Pārbaudīt</button>
+
+    <p id="feedback"></p>
+
+    <div class="stats">
+        <p class="correct">✅ Pareizas: <span id="correctCount">0</span></p>
+        <p class="wrong">❌ Nepareizas: <span id="wrongCount">0</span></p>
+    </div>
+</div>
+
+<script>
+let correctAnswer = 0;
+let correctCount = 0;
+let wrongCount = 0;
+
+function generateQuestion() {
+    let operations = ["+", "-", "*", "/"];
+    let op = operations[Math.floor(Math.random() * operations.length)];
+    let num1, num2;
+
+    if (op === "+") {
+        num1 = Math.floor(Math.random() * 50);
+        num2 = Math.floor(Math.random() * 50);
+        correctAnswer = num1 + num2;
+    }
+
+    else if (op === "-") {
+        num1 = Math.floor(Math.random() * 100);
+        num2 = Math.floor(Math.random() * (num1 + 1));
+        correctAnswer = num1 - num2;
+    }
+
+    else if (op === "*") {
+        num1 = Math.floor(Math.random() * 11);
+        num2 = Math.floor(Math.random() * 11);
+        correctAnswer = num1 * num2;
+    }
+
+    else if (op === "/") {
+        num2 = Math.floor(Math.random() * 10) + 1;
+        correctAnswer = Math.floor(Math.random() * 11);
+        num1 = num2 * correctAnswer;
+    }
+
+    document.getElementById("question").innerText = 
+        num1 + " " + op + " " + num2 + " = ?";
+
+    document.getElementById("answer").value = "";
+    document.getElementById("feedback").innerText = "";
+}
+
+function checkAnswer() {
+    let userAnswer = Number(document.getElementById("answer").value);
+
+    if (document.getElementById("question").innerText.includes("?") === false) {
+        return;
+    }
+
+    if (userAnswer === correctAnswer) {
+        correctCount++;
+        document.getElementById("feedback").innerText = "✅ Pareizi!";
+    } else {
+        wrongCount++;
+        document.getElementById("feedback").innerText = 
+            "❌ Nepareizi! Pareizā atbilde bija " + correctAnswer;
+    }
+
+    document.getElementById("correctCount").innerText = correctCount;
+    document.getElementById("wrongCount").innerText = wrongCount;
+}
+</script>
+
+</body>
+</html>
